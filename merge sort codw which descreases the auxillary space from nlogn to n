@@ -1,0 +1,69 @@
+#include<iostream>
+#include<vector>
+using namespace std;
+void print(vector<int> arr){
+    for(int ele:arr) {
+        cout<<ele<<" ";
+        
+    }
+    cout<<endl;
+}
+
+void merge(vector<int>& a ,vector<int>& b,vector<int>& c){
+    int i = 0,j=0,k=0;
+    int n = a.size();
+    int m = b.size();
+    while(i<n&&j<m){
+        if(a[i]<b[j]){
+            c[k]=a[i];
+            i++;
+            k++;
+        }
+        else{
+            c[k]=b[j];
+            j++;
+            k++;
+        }
+    }
+    while(i<n){
+        c[k]=a[i];
+        i++;
+        k++;
+    }
+    while(j<m){
+        c[k]=b[j];
+        j++;
+        k++;
+        
+    }
+}
+
+
+void mergesort(vector<int>& arr){
+    int n = arr.size();
+    if(n<=1) return; // recurison hai islie basecase to hoga hi starting me
+    vector<int> a(n/2);
+    vector<int> b(n-n/2);
+    int idx=0;
+    for(int i = 0 ; i<n/2;i++){
+        a[i]=arr[idx++];
+        
+    }
+
+     for(int i = 0 ; i<n-n/2;i++){
+        b[i]=arr[idx++];
+    }
+    mergesort(a);
+    mergesort(b);
+    merge(a,b,arr);
+    delete(a);
+    delete(b);
+}
+
+int main(){
+vector<int> arr = {5,2,8,3,7,1,4,6};
+print(arr);
+mergesort(arr);
+print(arr);
+
+}
